@@ -1,6 +1,6 @@
 # k-observe-syslog
 
-K0834 · 网络日志投递 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0834 · 网络日志投递 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 5424 网络日志投递器，计算 PRI=facility*8+severity 并校验设施码（0..23）、严重级（0..7）与报文长度上限。
 
@@ -11,7 +11,7 @@ RFC 5424 网络日志投递器，计算 PRI=facility*8+severity 并校验设施�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import observe_syslog;`：
 
 ```sh
-k add kense-labs/k-observe-syslog --version "^0.1.0"
+k add kense-labs/k-observe-syslog --version "^0.1.1"
 k lock
 k audit
 ```

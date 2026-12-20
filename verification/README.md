@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `95852dcbd0cb6e896893019a4fae341db74ed217`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `8cbaaef026177933b3484d07210a950257409aee`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 5424 网络日志投递器，计算 PRI=facility*8+severity 并校验设施码（0..23）、严重级（0..7）与报文长度上限。
 - [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 4 个，为假的有 32 个。
 - 输入边界为设施码、严重级、报文长度与传输队列配额共 48 组投递校验。
-- 契约文件 SHA-256 为 `0489dc1fa89b4c1d0a7b0eff088eed0d52dd99a1963a6ab7e810ec04eb223883`。
+- 契约文件 SHA-256 为 `176439494dd17b67a92b087c1ed52bef3d4d4300de7ee1637191de0e5e11aaa9`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    let pri = core::compute_pri(facility, severity);` 改为 `    let pri = facility * 4 + severity;` 后，第 19 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    let pri = observe_syslog_core::compute_pri(facility, severity);` 改为 `    let pri = facility * 4 + severity;` 后，第 19 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
