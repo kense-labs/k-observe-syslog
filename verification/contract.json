@@ -2,7 +2,7 @@
   "scope": "RFC 5424 网络日志投递器，计算 PRI=facility*8+severity 并校验设施码（0..23）、严重级（0..7）与报文长度上限。",
   "domain": "设施码、严重级、报文长度与传输队列配额共 48 组投递校验。",
   "mutant": [
-    "    let pri = core::compute_pri(facility, severity);",
+    "    let pri = observe_syslog_core::compute_pri(facility, severity);",
     "    let pri = facility * 4 + severity;"
   ]
 }

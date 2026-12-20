@@ -1,7 +1,7 @@
 namespace observe_syslog;
 
 import std;
-import .internal.core;
+import .internal.observe_syslog_core;
 
 struct SyslogResult {
     ok:         bool = false,
@@ -21,7 +21,7 @@ fn send_event(facility: i64, severity: i64, msg: const u8[:], max_bytes: i64) ->
     if facility < 0 || facility > 23 || severity < 0 || severity > 7 || max_bytes < 16 {
         return SyslogResult { ok: false, rc: 1, .. };
     }
-    let pri = core::compute_pri(facility, severity);
+    let pri = observe_syslog_core::compute_pri(facility, severity);
     let hdr_len: i64 = if pri < 10 { 6 } else if pri < 100 { 7 } else { 8 };
     let total = hdr_len + msg.len;
     if msg.len == 0 || total > max_bytes {

@@ -1,4 +1,4 @@
-namespace core;
+namespace observe_syslog_core;
 
 import std;
 
